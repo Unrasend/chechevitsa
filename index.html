@@ -14,12 +14,14 @@
       <a class="brand" href="#home" aria-label="LentilHub — главная"><span>LENTIL</span><strong>HUB</strong></a>
       <nav class="desktop-nav" aria-label="Основное меню">
         <a class="active" href="#home">Главная</a>
-        <a href="#videos" data-category-link="Красная">Красная</a>
-        <a href="#videos" data-category-link="Зелёная">Зелёная</a>
-        <a href="#videos" data-category-link="Крупный план">Крупный план</a>
+        <a href="#videos" data-category-link="Все">Видео</a>
+        <a href="#live"><span class="nav-dot"></span>В эфире</a>
+        <a href="#stars">Звёзды</a>
+        <a href="#videos" data-category-link="Хардкор">Хардкор</a>
       </nav>
       <div class="top-actions">
         <button class="search-toggle" type="button" aria-label="Открыть поиск" title="Поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+        <button class="premium-btn" type="button" data-toast="LentilHub Premium — 3 горошины в месяц. Сейчас недоступно: горох закончился.">PREMIUM</button>
         <span class="age-pill">18+</span>
         <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
@@ -27,9 +29,10 @@
 
     <div class="mobile-nav" hidden>
       <a href="#home">Главная</a>
-      <a href="#videos" data-category-link="Красная">Красная</a>
-      <a href="#videos" data-category-link="Зелёная">Зелёная</a>
-      <a href="#videos" data-category-link="Крупный план">Крупный план</a>
+      <a href="#videos" data-category-link="Все">Видео</a>
+      <a href="#live">В эфире</a>
+      <a href="#stars">Звёзды</a>
+      <a href="#videos" data-category-link="Хардкор">Хардкор</a>
     </div>
 
     <section class="hero" id="home" aria-label="Главное видео">
@@ -43,10 +46,18 @@
           <button class="primary-btn" type="button" id="watch-hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" /></svg> Смотреть сейчас</button>
           <a class="ghost-btn" href="#videos">Все видео</a>
         </div>
-        <div class="hero-meta"><span>● 12,4 млн просмотров</span><span>★ 98% понравилось</span><span>Без регистрации</span></div>
+        <div class="hero-meta"><span>● <span id="hero-views">12 400 000</span> просмотров</span><span>★ 98% понравилось</span><span>Без регистрации</span></div>
       </div>
       <div class="hero-side-label">LENTIL CINEMA / 001</div>
       <div class="scroll-hint">Листайте ниже <span>↓</span></div>
+    </section>
+
+    <section class="live-section wrap" id="live" aria-labelledby="live-title">
+      <div class="section-intro">
+        <div><span class="section-kicker live-kicker"><span class="live-dot"></span> СЕЙЧАС В ЭФИРЕ</span><h2 id="live-title">Прямые трансляции <span>✦</span></h2></div>
+        <p>Чечевица не спит. И вы не спите.</p>
+      </div>
+      <div class="live-grid" id="live-grid"></div>
     </section>
 
     <main id="videos" class="content wrap">
@@ -56,48 +67,136 @@
       </div>
 
       <div class="catalog-toolbar">
-        <div class="filters" role="group" aria-label="Фильтр видео">
-          <button class="filter active" type="button" data-filter="Все">Все видео</button>
-          <button class="filter" type="button" data-filter="Красная">Красная</button>
-          <button class="filter" type="button" data-filter="Зелёная">Зелёная</button>
-          <button class="filter" type="button" data-filter="Крупный план">Крупный план</button>
+        <div class="filters" id="filters" role="group" aria-label="Фильтр видео"></div>
+        <div class="toolbar-right">
+          <label class="sort-field"><span class="visually-hidden">Сортировка</span>
+            <select id="sort" class="sort-select">
+              <option value="popular">Популярные</option>
+              <option value="new">Новые</option>
+              <option value="hot">Самые горячие, °C</option>
+              <option value="rating">Лучший рейтинг</option>
+              <option value="long">Самые долгие</option>
+            </select>
+          </label>
+          <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="video-search" type="search" placeholder="Поиск по чечевице" autocomplete="off" /></label>
         </div>
-        <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="video-search" type="search" placeholder="Поиск по чечевице" autocomplete="off" /></label>
       </div>
+      <div class="trending" aria-label="Часто ищут">
+        <span>Часто ищут:</span>
+        <button type="button" data-q="без шелухи">без шелухи</button>
+        <button type="button" data-q="всмятку">всмятку</button>
+        <button type="button" data-q="разнесло">разнесло</button>
+        <button type="button" data-q="повар">повар</button>
+        <button type="button" data-q="мокрая">мокрая</button>
+        <button type="button" data-q="белуга">белуга</button>
+        <button type="button" data-q="кастинг">кастинг</button>
+      </div>
+      <p class="result-count" id="result-count"></p>
 
-      <div class="video-grid" id="video-grid">
-        <button class="video-card" type="button" data-category="Красная" data-title="Красная чечевица: крупный план" data-views="8,2 млн просмотров">
-          <span class="thumb thumb-one"><img src="assets/lentils.png" alt="Красная чечевица в крупном плане" /><span class="play-circle">▶</span><span class="duration">08:42</span><span class="quality">4K</span></span>
-          <span class="card-title">Красная чечевица: крупный план</span><span class="card-details"><span>8,2 млн просмотров</span><span>★ 99%</span></span>
-        </button>
-        <button class="video-card" type="button" data-category="Зелёная" data-title="Зелёная без фильтра" data-views="6,7 млн просмотров">
-          <span class="thumb thumb-two"><img src="assets/lentils.png" alt="Зелёная чечевица в тёплом свете" /><span class="play-circle">▶</span><span class="duration">11:24</span><span class="quality">HD</span></span>
-          <span class="card-title">Зелёная без фильтра</span><span class="card-details"><span>6,7 млн просмотров</span><span>★ 97%</span></span>
-        </button>
-        <button class="video-card" type="button" data-category="Крупный план" data-title="Медленное падение: 60 FPS" data-views="4,1 млн просмотров">
-          <span class="thumb thumb-three"><img src="assets/lentils.png" alt="Чечевица в движении на тёмном фоне" /><span class="play-circle">▶</span><span class="duration">06:18</span><span class="quality">4K</span></span>
-          <span class="card-title">Медленное падение: 60 FPS</span><span class="card-details"><span>4,1 млн просмотров</span><span>★ 98%</span></span>
-        </button>
-        <button class="video-card" type="button" data-category="Красная" data-title="Две ложки красной" data-views="3,5 млн просмотров">
-          <span class="thumb thumb-four"><img src="assets/lentils.png" alt="Горсть красной чечевицы" /><span class="play-circle">▶</span><span class="duration">04:29</span><span class="quality">HD</span></span>
-          <span class="card-title">Две ложки красной</span><span class="card-details"><span>3,5 млн просмотров</span><span>★ 96%</span></span>
-        </button>
-        <button class="video-card" type="button" data-category="Зелёная" data-title="Вся правда о зелёной чечевице" data-views="2,9 млн просмотров">
-          <span class="thumb thumb-five"><img src="assets/lentils.png" alt="Зелёная чечевица на чёрном фоне" /><span class="play-circle">▶</span><span class="duration">09:56</span><span class="quality">4K</span></span>
-          <span class="card-title">Вся правда о зелёной чечевице</span><span class="card-details"><span>2,9 млн просмотров</span><span>★ 99%</span></span>
-        </button>
-        <button class="video-card" type="button" data-category="Крупный план" data-title="Каждое зёрнышко видно" data-views="1,8 млн просмотров">
-          <span class="thumb thumb-six"><img src="assets/lentils.png" alt="Чечевица в детальном макро" /><span class="play-circle">▶</span><span class="duration">12:03</span><span class="quality">HD</span></span>
-          <span class="card-title">Каждое зёрнышко видно</span><span class="card-details"><span>1,8 млн просмотров</span><span>★ 97%</span></span>
-        </button>
-      </div>
-      <p class="empty-state" id="empty-state" hidden>По вашему запросу чечевица пока не найдена.</p>
+      <div class="video-grid" id="video-grid"></div>
+      <p class="empty-state" id="empty-state" hidden>По вашему запросу чечевица пока не найдена. Попробуйте «без шелухи».</p>
+      <button class="ghost-btn load-more" type="button" data-toast="Чечевица закончилась. Остальная — в магазине у дома.">Показать ещё</button>
     </main>
 
-    <section class="feature-strip"><div class="wrap feature-inner"><div class="feature-icon">✳</div><div><span>НЕОЖИДАННО ЗАХВАТЫВАЮЩЕ</span><h2>Бобовые, которые невозможно развидеть.</h2></div><a href="#home">На главную <span>↑</span></a></div></section>
-    <footer class="footer wrap"><a class="brand footer-brand" href="#home"><span>LENTIL</span><strong>HUB</strong></a><p>Все персонажи этого сайта — чечевица. Совпадения с другими бобовыми случайны.</p><span>© 2026 LENTILHUB</span></footer>
+    <section class="stars-section wrap" id="stars" aria-labelledby="stars-title">
+      <div class="section-intro">
+        <div><span class="section-kicker">ТОП-6 НЕДЕЛИ</span><h2 id="stars-title">Звёзды LentilHub <span>✦</span></h2></div>
+        <p>Все звёзды — сухие, отборные и без примесей.</p>
+      </div>
+      <div class="stars-grid" id="stars-grid"></div>
+    </section>
 
-    <dialog class="player-dialog" id="player-dialog" aria-labelledby="player-title"><button class="close-dialog" type="button" aria-label="Закрыть">✕</button><div class="dialog-media"><video id="player-video" controls playsinline poster="assets/lentils.png"><source src="assets/lentils.mp4" type="video/mp4" /></video></div><div class="dialog-copy"><span class="dialog-tag">LENTILHUB ORIGINAL</span><h2 id="player-title">Смотреть чечевицу онлайн бесплатно 18+</h2><p id="player-views">12,4 млн просмотров</p></div></dialog>
+    <section class="feature-strip"><div class="wrap feature-inner"><div class="feature-icon">✳</div><div><span>НЕОЖИДАННО ЗАХВАТЫВАЮЩЕ</span><h2>Бобовые, которые невозможно развидеть.</h2></div><a href="#home">На главную <span>↑</span></a></div></section>
+
+    <footer class="site-footer wrap">
+      <a class="brand footer-brand" href="#home"><span>LENTIL</span><strong>HUB</strong></a>
+      <p>Все персонажи этого сайта — чечевица. На момент съёмки все чечевицы были сухими, отборными и соответствовали ГОСТу. Ни одна чечевица не пострадала, кроме сваренных.</p>
+      <nav class="footer-links" aria-label="Служебные ссылки">
+        <button type="button" data-toast="Правило одно: промыть перед варкой.">Правила варки</button>
+        <button type="button" data-toast="Мы не храним ваши данные. Мы храним только чечевицу, в сухом прохладном месте.">Конфиденциальность кладовки</button>
+        <button type="button" data-toast="Рекламу принимаем только от бобовых. Горох, мы помним, что ты сделал.">Рекламодателям</button>
+        <button type="button" data-toast="Чтобы удалить свою чечевицу, просто съешьте её.">Удалить мою чечевицу</button>
+      </nav>
+      <span class="copyright">© 2026 LENTILHUB</span>
+    </footer>
+
+    <dialog class="age-gate" id="age-gate" aria-labelledby="age-title">
+      <div class="brand"><span>LENTIL</span><strong>HUB</strong></div>
+      <h2 id="age-title">Только для взрослых бобовых</h2>
+      <p>Здесь чечевица крупным планом, сцены кипения, пар и замачивание на всю ночь.</p>
+      <p class="small">Продолжая, вы подтверждаете, что не на кето и готовы к клетчатке.</p>
+      <div class="age-actions">
+        <button class="primary-btn" type="button" id="age-yes">Я ем бобовые — войти</button>
+        <a class="ghost-btn" href="https://ru.wikipedia.org/wiki/Кетогенная_диета" rel="noopener">Я на кето — уйти</a>
+      </div>
+    </dialog>
+
+    <dialog class="player-dialog" id="player-dialog" aria-labelledby="player-title">
+      <button class="close-dialog" type="button" aria-label="Закрыть">✕</button>
+      <div class="player-layout">
+        <div class="player-main">
+          <div class="stage" id="stage">
+            <canvas id="stage-canvas" aria-label="Видео"></canvas>
+            <div class="stage-top"><span class="stage-live" id="stage-live" hidden>● В ЭФИРЕ</span><span class="stage-badge" id="stage-badge" hidden></span></div>
+            <button class="stage-big" id="stage-big" type="button" aria-label="Смотреть">▶</button>
+            <div class="stage-controls">
+              <button class="ctl" id="btn-play" type="button" aria-label="Пауза">❚❚</button>
+              <div class="progress" id="progress" role="slider" tabindex="0" aria-label="Перемотка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+              <span class="time" id="time">0:00</span>
+              <label class="visually-hidden" for="quality">Качество</label>
+              <select class="quality-select" id="quality">
+                <option value="hd">4K</option>
+                <option value="1080">1080p</option>
+                <option value="144">144p</option>
+              </select>
+              <button class="ctl" id="btn-full" type="button" aria-label="Во весь экран">⛶</button>
+            </div>
+          </div>
+          <div class="dialog-copy">
+            <span class="dialog-tag" id="player-channel">LENTILHUB ORIGINAL</span>
+            <h2 id="player-title">Смотреть чечевицу онлайн бесплатно 18+</h2>
+            <p id="player-views" class="player-meta"></p>
+            <div class="player-actions">
+              <button id="btn-like" type="button" aria-pressed="false">👍 <span></span></button>
+              <button id="btn-dislike" type="button" aria-pressed="false">👎 <span></span></button>
+              <button id="btn-save" type="button" aria-pressed="false">В кладовку</button>
+              <button id="btn-share" type="button">Поделиться</button>
+              <button id="btn-donate" type="button" hidden>Отправить горошину 🫛</button>
+            </div>
+            <div class="player-tags" id="player-tags"></div>
+          </div>
+          <section class="comments" id="comments" aria-labelledby="comments-title">
+            <h3 id="comments-title">Комментарии</h3>
+            <form class="comment-form" id="comment-form">
+              <label class="visually-hidden" for="comment-input">Комментарий</label>
+              <input id="comment-input" maxlength="200" placeholder="Что вы думаете об этой чечевице?" autocomplete="off" />
+              <button type="submit">Отправить</button>
+            </form>
+            <ul class="comment-list" id="comment-list"></ul>
+          </section>
+        </div>
+        <aside class="player-side" aria-label="Похожие видео">
+          <h3>Похожие видео</h3>
+          <div class="similar" id="similar"></div>
+          <div class="side-ad" id="side-ad"></div>
+        </aside>
+      </div>
+    </dialog>
+
+    <aside class="popup-ad" id="popup-ad" hidden aria-label="Реклама">
+      <button class="pa-close" type="button" aria-label="Закрыть рекламу">✕</button>
+      <span class="pa-avatar">🫘</span>
+      <div>
+        <strong>Фасоль, 2 км от вас</strong>
+        <span class="online">● в сети</span>
+        <p>«Привет. Видела, что ты смотришь чечевицу. Я тоже бобовая…»</p>
+        <button class="ad-cta" type="button" data-toast="Фасоль печатает… Фасоль передумала.">Ответить</button>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="scenes.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
