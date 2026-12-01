@@ -12,15 +12,15 @@
      A video plays a procedural scene (scene: '…') until a real clip exists.
      To use a real clip: put assets/videos/<id>.mp4 and <id>.jpg in place and set file: true. */
   const VIDEOS = [
-    { id: 'original', file: { mp4: 'assets/lentils.mp4', poster: 'assets/lentils.png' }, title: 'Красная крупным планом: оригинал без монтажа', by: 'LentilHub Original', tags: ['Красная', 'Сырая', 'Крупный план'], kw: 'оригинал', dur: '08:42', views: 12400000, rating: 98, q: '4K', days: 0, temp: 20 },
-    { id: 'razneslo', scene: 'boom', title: 'Её разнесло: скороварка на 2 атмосферы', by: 'Студия «Кастрюля»', tags: ['Хардкор', 'Горячее', 'Готовая'], kw: 'разнесло взрыв скороварка разорвало бабах', dur: '07:30', views: 9800000, rating: 99, q: '4K', days: 1, temp: 120, badge: '💥 SLOW-MO', thumbT: 3.28, pin: 'Скороварку не жалко. Чечевицу — жалко.' },
-    { id: 'vsmyatku', scene: 'mash', title: 'Жёстко всмятку: пресс для пюре не жалеет', by: 'Студия «Кастрюля»', tags: ['Хардкор', 'Готовая'], kw: 'всмятку пюре пресс раздавили', dur: '11:08', views: 8700000, rating: 98, q: 'HD', days: 2, temp: 70, thumbT: 9.6, pin: 'Пюре получилось нежнейшее. Никто не пострадал, кроме чечевицы.' },
-    { id: 'povar', scene: 'chef', title: 'Повар смотрит, как едят его чечевицу', by: 'Шеф Ложкин', tags: ['Повар', 'Готовая', 'POV'], kw: 'повар шеф подглядывает смотрит', dur: '13:13', views: 7600000, rating: 97, q: 'HD', days: 3, temp: 65, thumbT: 14.1, pin: 'Это я, повар. Мне больно, но я не могу перестать смотреть.' },
-    { id: 'gotovaya', scene: 'plated', title: 'Готовая. Подана горячей. Ждёт тебя', by: 'Кухня бабы Нюры', tags: ['Готовая', 'Горячее'], kw: 'готовая блюдо ужин подача тарелка', dur: '06:06', views: 7100000, rating: 99, q: '4K', days: 1, temp: 75, thumbT: 2, pin: 'Подаётся горячей. Остывшую не показываем — это другой сайт.' },
+    { id: 'original', file: { mp4: 'assets/lentils.mp4', poster: 'assets/lentils.png' }, silent: true, title: 'Красная крупным планом: оригинал без монтажа', by: 'LentilHub Original', tags: ['Красная', 'Сырая', 'Крупный план'], kw: 'оригинал', dur: '08:42', views: 12400000, rating: 98, q: '4K', days: 0, temp: 20 },
+    { id: 'razneslo', file: true, scene: 'boom', title: 'Её разнесло: скороварка на 2 атмосферы', by: 'Студия «Кастрюля»', tags: ['Хардкор', 'Горячее', 'Готовая'], kw: 'разнесло взрыв скороварка разорвало бабах', dur: '07:30', views: 9800000, rating: 99, q: '4K', days: 1, temp: 120, badge: '💥 SLOW-MO', thumbT: 3.28, pin: 'Скороварку не жалко. Чечевицу — жалко.' },
+    { id: 'vsmyatku', file: true, scene: 'mash', title: 'Жёстко всмятку: пресс для пюре не жалеет', by: 'Студия «Кастрюля»', tags: ['Хардкор', 'Готовая'], kw: 'всмятку пюре пресс раздавили', dur: '11:08', views: 8700000, rating: 98, q: 'HD', days: 2, temp: 70, thumbT: 9.6, pin: 'Пюре получилось нежнейшее. Никто не пострадал, кроме чечевицы.' },
+    { id: 'povar', file: true, scene: 'chef', title: 'Повар смотрит, как едят его чечевицу', by: 'Шеф Ложкин', tags: ['Повар', 'Готовая', 'POV'], kw: 'повар шеф подглядывает смотрит', dur: '13:13', views: 7600000, rating: 97, q: 'HD', days: 3, temp: 65, thumbT: 14.1, pin: 'Это я, повар. Мне больно, но я не могу перестать смотреть.' },
+    { id: 'gotovaya', file: true, scene: 'plated', title: 'Готовая. Подана горячей. Ждёт тебя', by: 'Кухня бабы Нюры', tags: ['Готовая', 'Горячее'], kw: 'готовая блюдо ужин подача тарелка', dur: '06:06', views: 7100000, rating: 99, q: '4K', days: 1, temp: 75, thumbT: 2, pin: 'Подаётся горячей. Остывшую не показываем — это другой сайт.' },
     { id: 'kasting', scene: 'solo', opts: { variety: 'puy' }, title: 'Кастинг: показала себя со всех сторон', by: 'Мадам Пюи', tags: ['Сырая', 'Крупный план', 'Пюи'], kw: 'кастинг соло одна', dur: '03:33', views: 6400000, rating: 99, q: '4K', days: 5, temp: 20, thumbT: 0.6, pin: 'Спасибо, мы вам перезвоним.' },
-    { id: 'gluboko', scene: 'pour', title: 'Вся пачка в одну кастрюлю. Глубоко', by: 'Марго Красная', tags: ['Красная', 'Сырая'], kw: 'пачка кастрюля глубоко', dur: '05:12', views: 5900000, rating: 97, q: '4K', days: 4, temp: 20, thumbT: 9 },
-    { id: 'hardcore', scene: 'boil', title: 'Хардкор: 100 °C, 25 минут без остановки', by: 'Марго Красная', tags: ['Хардкор', 'Горячее', 'Красная'], kw: 'кипит варка', dur: '25:00', views: 5400000, rating: 98, q: 'HD', days: 6, temp: 100, badge: '100 °C', thumbT: 4 },
-    { id: 'pov-lozhka', scene: 'pov', title: 'POV: ты — ложка', by: 'LentilHub VR', tags: ['POV', 'Готовая'], kw: 'pov ложка от первого лица', dur: '04:20', views: 5100000, rating: 96, q: '4K', days: 2, temp: 70, badge: 'POV', thumbT: 3.2, pin: 'Ложка своя, мытая.' },
+    { id: 'gluboko', file: true, scene: 'pour', title: 'Вся пачка в одну кастрюлю. Глубоко', by: 'Марго Красная', tags: ['Красная', 'Сырая'], kw: 'пачка кастрюля глубоко', dur: '05:12', views: 5900000, rating: 97, q: '4K', days: 4, temp: 20, thumbT: 9 },
+    { id: 'hardcore', file: true, scene: 'boil', title: 'Хардкор: 100 °C, 25 минут без остановки', by: 'Марго Красная', tags: ['Хардкор', 'Горячее', 'Красная'], kw: 'кипит варка', dur: '25:00', views: 5400000, rating: 98, q: 'HD', days: 6, temp: 100, badge: '100 °C', thumbT: 4 },
+    { id: 'pov-lozhka', file: true, scene: 'pov', title: 'POV: ты — ложка', by: 'LentilHub VR', tags: ['POV', 'Готовая'], kw: 'pov ложка от первого лица', dur: '04:20', views: 5100000, rating: 96, q: '4K', days: 2, temp: 70, badge: 'POV', thumbT: 3.2, pin: 'Ложка своя, мытая.' },
     { id: 'bez-sheluhi', scene: 'split', title: 'Сняла шелуху прямо на камеру', by: 'Коричневая Классика', tags: ['Коричневая', 'Красная', 'Сырая'], kw: 'без шелухи раздетая очищенная', dur: '06:40', views: 4900000, rating: 98, q: '4K', days: 7, temp: 20, thumbT: 1.2, pin: 'Полную версию без шелухи смотрите в Premium.' },
     { id: 'gruppovoe', scene: 'mix', title: 'Групповое: пять сортов в одной миске', by: 'LentilHub Original', tags: ['Ассорти'], kw: 'группа все сорта', dur: '12:30', views: 4600000, rating: 97, q: '4K', days: 9, temp: 20, thumbT: 3 },
     { id: 'vip-beluga', scene: 'beluga', title: 'VIP: чёрная белуга на золотой ложке', by: 'Белуга Блэк', tags: ['Чёрная', 'Сырая'], kw: 'белуга икра люкс vip', dur: '07:07', views: 4300000, rating: 98, q: '4K', days: 10, temp: 20, badge: 'VIP', thumbT: 1.4 },
@@ -31,7 +31,7 @@
     { id: 'asmr', scene: 'asmr', title: 'ASMR: 10 000 чечевиц на противне, шёпот и шуршание', by: 'ASMR Бобы', tags: ['ASMR', 'Коричневая', 'Сырая'], kw: 'асмр звук шуршание', dur: '47:12', views: 3100000, rating: 95, q: 'HD', days: 14, temp: 20, badge: '🎧', thumbT: 9 },
     { id: 'bez-skleek', scene: 'sprout', title: 'Проросла за 72 часа. Без склеек', by: 'Алтайская Зелёная', tags: ['Зелёная', 'Сырая'], kw: 'проростки таймлапс', dur: '10:00', views: 2800000, rating: 96, q: 'HD', days: 20, temp: 22, badge: 'ТАЙМЛАПС', thumbT: 8.5 },
     { id: 'kazhdaya-pora', scene: 'macro', title: 'Макро 100×: видна каждая пора', by: 'Мадам Пюи', tags: ['Пюи', 'Крупный план', 'Сырая'], kw: 'макро зерно капля роса', dur: '04:44', views: 2500000, rating: 98, q: '8K', days: 18, temp: 20, thumbT: 1 },
-    { id: 'luchshee', scene: 'compilation', title: 'Лучшее за неделю: нарезка самых горячих моментов', by: 'LentilHub Original', tags: ['Хардкор', 'Готовая'], kw: 'нарезка компиляция лучшее', dur: '19:19', views: 2200000, rating: 97, q: 'HD', days: 0, temp: 100, thumbT: 0.7 },
+    { id: 'luchshee', file: true, scene: 'compilation', title: 'Лучшее за неделю: нарезка самых горячих моментов', by: 'LentilHub Original', tags: ['Хардкор', 'Готовая'], kw: 'нарезка компиляция лучшее', dur: '19:19', views: 2200000, rating: 97, q: 'HD', days: 0, temp: 100, thumbT: 0.7 },
   ];
   const LIVE = [
     { id: 'vebkam', scene: 'soak', live: true, title: 'Вебкам: замачивается всю ночь', by: 'Алтайская Зелёная', tags: ['Зелёная', 'Сырая'], kw: 'мокрая вебкам замачивание', viewers: 1284, q: '720p' },
@@ -357,6 +357,19 @@
   low.width = 256; low.height = 144;
   stageCanvas.dataset.cap = 1920;
   const P = { v: null, fx: null, t: 0, playing: true, dirty: false, last: 0, quality: 'hd', raf: 0, vid: null, poster: null, timers: [], reacts: new Map() };
+  let soundOn = store.get('lh-sound') !== '0';
+  const btnSound = $('#btn-sound');
+  function updateSoundBtn() {
+    btnSound.hidden = !P.vid || !!P.v.silent;
+    const on = P.vid && !P.vid.muted;
+    btnSound.textContent = on ? '🔊' : '🔇';
+    btnSound.setAttribute('aria-label', on ? 'Выключить звук' : 'Включить звук');
+  }
+  function playVid() {
+    P.vid.play().catch(() => {
+      if (P.vid && !P.vid.muted) { P.vid.muted = true; updateSoundBtn(); P.vid.play().catch(() => {}); }
+    });
+  }
   watch(stageCanvas, () => { P.dirty = true; });
 
   function cover(ctx, src, sw, sh, w, h) {
@@ -403,7 +416,7 @@
     const btn = $('#btn-play');
     btn.textContent = on ? '❚❚' : '▶';
     btn.setAttribute('aria-label', on ? 'Пауза' : 'Смотреть');
-    if (P.vid) { if (on) P.vid.play().catch(() => {}); else P.vid.pause(); }
+    if (P.vid) { if (on) playVid(); else P.vid.pause(); }
     P.dirty = true;
   }
   function seek(f) {
@@ -520,7 +533,7 @@
     P.fx = m ? null : fxOf(v);
     if (m) {
       P.vid = document.createElement('video');
-      P.vid.muted = true; P.vid.loop = true; P.vid.playsInline = true; P.vid.src = m.mp4;
+      P.vid.muted = !soundOn || !!v.silent; P.vid.loop = true; P.vid.playsInline = true; P.vid.src = m.mp4;
       P.vid.addEventListener('loadeddata', () => { P.dirty = true; });
       P.poster = new Image(); P.poster.src = m.poster;
     }
@@ -531,6 +544,7 @@
     $('#player-channel').textContent = v.by.toUpperCase();
     $('#player-title').textContent = v.title;
     $('#btn-donate').hidden = !v.live;
+    updateSoundBtn();
     updateMeta();
     renderReactions();
     renderTags(v);
@@ -558,6 +572,14 @@
     maybePopup();
   });
   const toggle = () => setPlaying(!P.playing);
+  btnSound.addEventListener('click', () => {
+    if (!P.vid) return;
+    P.vid.muted = !P.vid.muted;
+    soundOn = !P.vid.muted;
+    store.set('lh-sound', soundOn ? '1' : '0');
+    if (soundOn && P.playing) playVid();
+    updateSoundBtn();
+  });
   $('#btn-play').addEventListener('click', toggle);
   $('#stage-big').addEventListener('click', toggle);
   stageCanvas.addEventListener('click', toggle);
@@ -586,6 +608,7 @@
     if (e.target.closest('input, select, textarea')) return;
     if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); }
     else if (e.key === 'f' && !btnFull.hidden) btnFull.click();
+    else if (e.key === 'm' && !btnSound.hidden) btnSound.click();
   });
   $('#btn-like').addEventListener('click', () => { const r = reactState(P.v); r.like = !r.like; if (r.like) r.dislike = false; renderReactions(); });
   $('#btn-dislike').addEventListener('click', () => {
